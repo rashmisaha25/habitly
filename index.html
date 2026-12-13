@@ -22,16 +22,15 @@
 
     <main>
             <section class="quote-card">
-                <p class="quote">
-                    “Tolerance and understanding won't 'trickle down'
-                    in our society any more than wealth does.”
+                <p class="quote" id="dailyQuote">
+                "Loading today's quote...""
                 </p>
 
-                <p class="author"> — Muhammad Ali</p>
+                <p class="author" id="quoteAuthor"></p>
             </section>
             <section class="summary">
                 <div class="stat-card">
-                    <p class="stat-value">3/5</p>
+                    <p class="stat-value" id="doneTodayStat">0/5</p>
                     <p class="stat-label">Done today</p>
                 </div>
                 <div class="stat-card">
@@ -46,18 +45,19 @@
             <section class="add-habit">
                 <h2>Add a habit</h2>
                 <div class="habit-input-row">
-                    <input type="text"placeholder="e.g. Stretch for 10 minutes">
-                    <button>Add habit</button>
+                    <input type="text" id="habitInput"placeholder="e.g. Stretch for 10 minutes">
+                    <button id="addHabitBtn">Add habit</button>
                 </div>
+                <p id="habitMessage"></p>
                 <div class="emoji-options">
-                    <button class="emoji active">💧</button>
-                    <button class="emoji">📚</button>
-                    <button class="emoji">🏃</button>
-                    <button class="emoji">🧘</button>
-                    <button class="emoji">💻</button>
-                    <button class="emoji">🥗</button>
-                    <button class="emoji">😴</button>
-                    <button class="emoji">✍️</button>
+                    <button class="emoji active" data-emoji="💧" type="button">💧</button>
+                    <button class="emoji" data-emoji="📚" type="button">📚</button>
+                    <button class="emoji" data-emoji="🏃" type="button">🏃</button>
+                    <button class="emoji" data-emoji="🧘"type="button">🧘</button>
+                    <button class="emoji" data-emoji="💻" type="button">💻</button>
+                    <button class="emoji" data-emoji="🥗" type="button">🥗</button>
+                    <button class="emoji" data-emoji="😴"type="button">😴</button>
+                    <button class="emoji" data-emoji="✍️" type="button">✍️</button>
                 </div>
             </section>
              
@@ -162,118 +162,12 @@
         </div>
 
 
-        <div class="habit-grid">
+        <div class="habit-grid" id="habitGrid">
 
-        <!-- HABIT 1 -->
-            <article class="habit-card">
+    
+           
 
-                <div class="habit-info">
-
-                    <div class="habit-icon">💧</div>
-
-                    <div class="habit-details">
-                        <h3>Drink water</h3>
-                        <p>🔥 12 day streak</p>
-                    </div>
-
-                    <button class="delete-btn">🗑</button>
-
-                </div>
-
-                <button class="complete-btn">
-                    <span class="check-circle"></span>
-                    Mark as done
-                </button>
-
-            </article>
-
-
-        <!-- HABIT 2 -->
-            <article class="habit-card">
-
-                <div class="habit-info">
-
-                    <div class="habit-icon">📚</div>
-
-                    <div class="habit-details">
-                    <h3>Read 20 pages</h3>
-                    <p>🔥 7 day streak</p>
-                    </div>
-
-                    <button class="delete-btn">🗑</button>
-
-                </div>
-
-                <button class="complete-btn">
-                    <span class="check-circle"></span>Mark as done</button>
-
-            </article>
-
-
-        <!-- HABIT 3 -->
-            <article class="habit-card">
-
-                <div class="habit-info">
-
-                    <div class="habit-icon">🏃</div>
-
-                    <div class="habit-details">
-                        <h3>Morning run</h3>
-                        <p>🔥 0 day streak</p>
-                    </div>
-
-                    <button class="delete-btn">🗑</button>
-
-                </div>
-
-                <button class="complete-btn">
-                    <span class="check-circle"></span>Mark as done</button>
-
-            </article>
-
-
-        <!-- HABIT 4 -->
-            <article class="habit-card">
-
-                <div class="habit-info">
-
-                    <div class="habit-icon">🧘</div>
-
-                    <div class="habit-details">
-                        <h3>Meditate</h3>
-                        <p>🔥 3 day streak</p>
-                    </div>
-
-                    <button class="delete-btn">🗑</button>
-
-                </div>
-
-                <button class="complete-btn">
-                    <span class="check-circle"></span>Mark as done</button>
-
-            </article>
-
-
-        <!-- HABIT 5 -->
-            <article class="habit-card">
-
-                <div class="habit-info">
-
-                    <div class="habit-icon">💻</div>
-
-                    <div class="habit-details">
-                        <h3>Code for 1 hour</h3>
-                        <p>🔥 0 day streak</p>
-                    </div>
-
-                    <button class="delete-btn">🗑</button>
-
-                </div>
-
-                <button class="complete-btn">
-                    <span class="check-circle"></span>Mark as done</button>
-
-            </article>
+       
 
         </div>
 
@@ -284,5 +178,6 @@
     <footer>
         Built with the CodGen Frontend Internship |<a href="https://codgen.in" target="_blank"> codgen.in</a>
     </footer>
+    <script src="script.js"></script>
 </body>
 </html>

@@ -654,3 +654,19 @@ footer a:hover {
         grid-template-columns: 1fr;
     }
 }
+.complete-btn.completed {
+    background: var(--teal);
+    color: #062b35;
+    border-color: var(--teal);
+}
+
+.complete-btn.completed .check-circle {
+    background: #062b35;
+    border-color: #062b35;
+}
+
+.complete-btn.completed .check-circle::after {
+    content: "✓";
+    color: var(--teal);
+    font-size: 15px;
+}
