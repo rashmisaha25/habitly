@@ -1,5 +1,57 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 :root {
+    --bg: #F1F5F9;
+    --panel: #FFFFFF;
+    --panel-light: #E2E8F0;
+    --border: #CBD5E1;
+
+    --teal: #0F9F91;
+    --teal-dark: #0D897D;
+
+    --text: #0F172A;
+    --muted: #64748B;
+
+    --quote-gradient-start: #DCEEF5;
+    --quote-gradient-end: #E8F1FA;
+    --shadow: rgba(15, 23, 42, 0.08);
+
+    --input-placeholder: #64748B;
+    --button-text: #FFFFFF;
+    --button-hover: #14B8A6;
+
+    --emoji-bg: #E2E8F0;
+    --emoji-active-bg: #CCFBF1;
+
+    --chart-label: #64748B;
+    --chart-track: #E2E8F0;
+    --chart-bar: #416A9D;
+
+    --card-hover-border: #94A3B8;
+    --habit-icon-bg: #CCFBF1;
+
+    --delete-text: #FFFFFF;
+    --delete-hover-bg: #334155;
+
+    --complete-border: #CBD5E1;
+    --check-border: #64748B;
+
+    --footer-text: #64748B;
+    --logo-dot: rgb(55, 180, 55);
+    --completed-text: #062b35;
+
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 40px;
+    --space-6: 48px;
+
+    --radius: 12px;
+}
+
+
+[data-theme="dark"] {
     --bg: #071A2F;
     --panel: #0D2745;
     --panel-light: #123456;
@@ -11,14 +63,33 @@
     --text: #F8FAFC;
     --muted: #94A9C2;
 
-    --space-1: 8px;
-    --space-2: 16px;
-    --space-3: 24px;
-    --space-4: 32px;
-    --space-5: 40px;
-    --space-6: 48px;
+    --quote-gradient-start: #123A61;
+    --quote-gradient-end: #0E2C4C;
+    --shadow: rgba(0, 0, 0, 0.20);
 
-    --radius: 12px;
+    --input-placeholder: #7187A0;
+    --button-text: #061A2D;
+    --button-hover: #20C7B4;
+
+    --emoji-bg: #091E36;
+    --emoji-active-bg: #0B2945;
+
+    --chart-label: #91A9C4;
+    --chart-track: #061A31;
+    --chart-bar: #416A9D;
+
+    --card-hover-border: #35618C;
+    --habit-icon-bg: #0B3A4A;
+
+    --delete-text: #F8FAFC;
+    --delete-hover-bg: rgb(15, 23, 42);
+
+    --complete-border: #1D4268;
+    --check-border: #9DB3C9;
+
+    --footer-text: #7187A0;
+    --logo-dot: rgb(55, 180, 55);
+    --completed-text: #062b35;
 }
 
 * {
@@ -32,6 +103,7 @@ body {
     color: var(--text);
     font-family: 'Inter', system-ui, sans-serif;
     min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 button,
@@ -59,9 +131,7 @@ input {
     letter-spacing: -1px;
 }
 
-/*.brand h1 span {
-    color: var(--teal);
-}*/
+
 
 .brand p {
     margin-top: 8px;
@@ -74,16 +144,22 @@ input {
     border: 1px solid var(--border);
     border-radius: 50%;
     background: var(--panel);
-    /*color: var(--text);*/
+    color: var(--text);
     font-size: 18px;
     cursor: pointer;
     transition:
-        border-color 0.2s ease,
-        transform 0.2s ease;
+         background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.2s ease;
 }
 .theme-btn:hover {
     border-color: var(--teal);
     transform: translateY(-2px);
+}
+.theme-btn:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
 }
 
 main {
@@ -93,20 +169,18 @@ main {
 }
 
 .quote-card {
-    background:
-        linear-gradient(
-            135deg,
-         #123A61 0%,
-            #0E2C4C 100%
-    
-        );
+    background:linear-gradient(
+    135deg,
+    var(--quote-gradient-start) 0%,
+    var(--quote-gradient-end) 100%
+    );
 
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 32px;
     margin-bottom: 25px;
     box-shadow:
-        0 10px 25px rgba(0, 0, 0, 0.20);
+        0 10px 25px var(--shadow);
 }
 
 .quote {
@@ -122,7 +196,7 @@ main {
     font-size: 15px;
     font-weight: 600;
 }
-/* SUMMARY */
+
 
 .summary {
     display: grid;
@@ -138,15 +212,12 @@ main {
     padding: 24px;
     text-align: center;
     box-shadow:
-        0 10px 25px rgba(0, 0, 0, 0.20);
+        0 10px 25px var(--shadow);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     
 }
 
-/*.stat-card:hover {
-    transform: translateY(-3px);
 
-    border-color: var(--teal);
-}*/
 
 .stat-value {
     color: var(--text);
@@ -168,7 +239,8 @@ main {
     padding: 28px 24px 45px;
     margin-bottom: 24px;
     box-shadow:
-        0 10px 25px rgba(0, 0, 0, 0.20);
+        0 10px 25px var(--shadow);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .add-habit h2 {
@@ -188,14 +260,14 @@ main {
     padding: 15px 16px;
     border: 1px solid var(--border);
     border-radius: 11px;
-    background: #071A2F;
+    background:var(--bg);
     color: var(--text);
     outline: none;
     font-size: 14px;
 }
 
 .habit-input-row input::placeholder {
-    color: #7187A0;
+    color: var(--input-placeholder);
 }
 
 .habit-input-row input:focus {
@@ -207,7 +279,7 @@ main {
     border: none;
     border-radius: 12px;
     background: var(--teal);
-    color: #061A2D;
+    color: var(--button-text);
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
@@ -215,11 +287,10 @@ main {
 }
 
 .habit-input-row button:hover {
-    background: #20C7B4;
+    background:var(--button-hover);
 }
 
 
-/* EMOJI OPTIONS */
 
 .emoji-options {
     display: flex;
@@ -234,7 +305,7 @@ main {
     padding: 0;
     border: 1px solid var(--border);
     border-radius: 10px;
-    background: #091E36;
+    background: var(--emoji-bg);
     font-size: 21px;
     display: flex;
     align-items: center;
@@ -244,7 +315,7 @@ main {
 
 .emoji.active {
     border: 2px solid var(--teal);
-    background: #0B2945;
+    background: var(--emoji-active-bg);
 }
 
 .week-section {
@@ -258,7 +329,8 @@ main {
 
     margin-bottom: 24px;
     box-shadow:
-        0 10px 25px rgba(0, 0, 0, 0.20);
+        0 10px 25px var(--shadow);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .week-section h2 {
@@ -284,7 +356,7 @@ main {
 }
 
 .day-percentage {
-    color: #91A9C4;
+    color: var(--chart-label);
     font-size: 12px;
     margin-bottom: 8px;
 }
@@ -292,7 +364,7 @@ main {
 .vertical-bar {
     width: 48px;
     height: 196px;
-    background: #061A31;
+    background:  var(--chart-track);
     border-radius: 9px;
     overflow: hidden;
 
@@ -301,10 +373,13 @@ main {
     align-items: flex-end;
 }
 
+
 .vertical-fill {
     width: 100%;
-    background: #416A9D;
+    background: var(--chart-bar);
     border-radius: 9px;
+    animation: chartGrow 0.8s ease both;
+    transform-origin: bottom;
 }
 
 .fill-100 {
@@ -325,7 +400,7 @@ main {
 }
 
 .day-name {
-    color: #91A9C4;
+    color: var(--chart-label);
     font-size: 12px;
     margin-top: 8px;
 }
@@ -371,7 +446,7 @@ main {
 .filter.active {
     background: var(--teal);
     border-color: var(--teal);
-    color: #061A2D;
+    color:var(--button-text);
 }
 
 
@@ -393,19 +468,19 @@ main {
     flex-direction: column;
     justify-content: space-between;
     box-shadow:
-        0 10px 25px rgba(0, 0, 0, 0.20);
+        0 10px 25px var(--shadow);
+    
+
     transition:
-        transform 0.2s ease,
-        border-color 0.2s ease;
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.2s ease;
 }
 
 .habit-card:hover {
-   /* transform: translateY(-3px);*/
-
-    border-color: #35618C;
+    border-color:  var(--card-hover-border);
 }
-
-
 
 
 .habit-info {
@@ -419,7 +494,7 @@ main {
     height: 48px;
     flex-shrink: 0;
     border-radius: 12px;
-    background: #0B3A4A;
+    background: var(--habit-icon-bg);
    display: flex;
     align-items: center;
     justify-content: center;
@@ -450,7 +525,7 @@ main {
 .delete-btn {
     border: none;
     background:transparent;
-    color:white;
+    color:var(--delete-text);
     font-size: 17px;
     padding: 5px;
     cursor: pointer;
@@ -468,29 +543,16 @@ main {
 }
 
 .delete-btn:hover {
-   /* color: #F87171;*/
-    
-    background:rgb(15,23, 42);
-    /*border-radius:8px;
-   display:flex;
-    align-items:center;
-    justify-content:center;*/
-    
-    
-    
-
+    background:var(--delete-hover-bg);
 }
-
-
-/* MARK AS DONE */
 
 .complete-btn {
     width: 100%;
     margin-top: 18px;
     padding: 11px 14px;
-    border: 2px solid #1D4268;
+    border: 2px solid var(--complete-border);
     border-radius: 10px;
-    background: #071A2F;
+    background: var(--bg);
     color: var(--text);
     font-size: 14px;
     font-weight: 600;
@@ -506,23 +568,20 @@ main {
 
 .complete-btn:hover {
     border-color: var(--teal);
-    background: #0B2945;
+    background:var(--emoji-active-bg);
 }
-
-
-/* CHECK CIRCLE */
 
 .check-circle {
     width: 28px;
     height: 28px;
 
-    border: 2px solid #9DB3C9;
+    border:  2px solid var(--check-border);
 
     border-radius: 50%;
 
     display: inline-block;
 }
-/* FOOTER */
+
 
 footer {
     width: 100%;
@@ -534,7 +593,7 @@ footer {
 
     text-align: center;
 
-    color: #7187A0;
+    color: var(--footer-text);
     font-size: 14px;
 }
 footer a {
@@ -550,7 +609,7 @@ footer a:hover {
     display:inline-block;
     height:8px;
     width:8px;
-    background: rgb(55, 180, 55);
+    background:var(--logo-dot);
     border-radius:50%;
 }
 
@@ -594,8 +653,8 @@ footer a:hover {
     }
 
     .theme-btn {
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
     }
 
     .quote-card {
@@ -656,17 +715,67 @@ footer a:hover {
 }
 .complete-btn.completed {
     background: var(--teal);
-    color: #062b35;
+    color: var(--completed-text);
     border-color: var(--teal);
+}
+@keyframes buttonPop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.complete-btn.pop {
+    animation: buttonPop 0.25s ease;
 }
 
 .complete-btn.completed .check-circle {
-    background: #062b35;
-    border-color: #062b35;
+    background: var(--completed-text);
+    border-color: var(--completed-text);
 }
 
 .complete-btn.completed .check-circle::after {
     content: "✓";
     color: var(--teal);
     font-size: 15px;
+}
+
+@keyframes chartGrow {
+    from {
+        transform: scaleY(0);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+}
+@keyframes streakBump {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.habit-streak.bump {
+    display: inline-block;
+    animation: streakBump 0.3s ease;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
 }

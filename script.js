@@ -52,19 +52,28 @@ function loadHabits() {
         console.log("Unable to load habits:", error);
     }
 }
-function createHabitCard(habit){
-    return`
+
+function createHabitCard(habit) {
+    const streak = calculateStreak(habit.completedDates);
+
+    return `
         <article class="habit-card">
             <div class="habit-info">
                 <div class="habit-icon">${habit.emoji}</div>
+
                 <div class="habit-details">
                     <h3>${habit.name}</h3>
-                    <p>🔥 ${calculateStreak(habit.completedDates)} day streak</p>
+                    <p>🔥 <span class="habit-streak">${streak}</span> day streak</p>
                 </div>
-                <button class="delete-btn" data-id="${habit.id}">🗑</button>
+
+                <button class="delete-btn" data-id="${habit.id}" aria-label="Delete ${habit.name}">
+                    🗑
+                </button>
             </div>
+
             <button class="complete-btn ${habit.completedDates.includes(getTodayDate()) ? "completed" : ""}" data-id="${habit.id}">
-                <span class="check-circle"></span>${habit.completedDates.includes(getTodayDate()) ? "Done today" : "Mark as done"}</button>
+                <span class="check-circle"></span>${habit.completedDates.includes(getTodayDate()) ? "Done today" : "Mark as done"}
+            </button>
         </article>
     `;
 }
@@ -238,7 +247,7 @@ function renderWeeklyChart() {
 
             <div class="vertical-bar">
                 <div class="vertical-fill"
-                     style="height: ${percentage}%; background: ${isToday ? 'var(--teal)' : '#416A9D'};">
+                     style="height: ${percentage}%; background: ${isToday ? 'var(--teal)' : 'var(--chart-bar)'};">
                 </div>
             </div>
 
@@ -271,6 +280,8 @@ function updateBestStreakStat() {
     document.getElementById("bestStreakStat").textContent =
         `${bestStreak} ${bestStreak === 1 ? "day" : "days"}`;
 }
+
+
 function updateWeekRateStat() {
     if (habits.length === 0) {
         document.getElementById("weekRateStat").textContent = "0%";
@@ -303,6 +314,7 @@ habitGrid.addEventListener("click", function(event) {
 
         const habitId = Number(completeButton.dataset.id);
         const habit = habits.find(habit => habit.id === habitId);
+        const previousStreak = calculateStreak(habit.completedDates);
 
         const today = getTodayDate();
 
@@ -312,9 +324,33 @@ habitGrid.addEventListener("click", function(event) {
             habit.completedDates.push(today);
         }
 
-        console.log("Updated completed dates:", habit.completedDates);
+        
         saveHabits();
         renderHabits(habits);
+        const newStreak = calculateStreak(habit.completedDates);
+
+if (previousStreak !== newStreak) {
+    const streakElement = document.querySelector(
+        `.complete-btn[data-id="${habitId}"]`
+    ).closest(".habit-card").querySelector(".habit-streak");
+
+    streakElement.classList.add("bump");
+
+    streakElement.addEventListener("animationend", function() {
+        streakElement.classList.remove("bump");
+    }, { once: true });
+}
+        const updatedButton = document.querySelector(
+    `.complete-btn[data-id="${habitId}"]`
+);
+
+if (updatedButton) {
+    updatedButton.classList.add("pop");
+
+    updatedButton.addEventListener("animationend", function() {
+        updatedButton.classList.remove("pop");
+    }, { once: true });
+}
     }
 
 });
@@ -353,4 +389,39 @@ filterButtons.forEach(button => {
 
         renderHabits(habits);
     });
+});
+
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+
+    if (theme === "dark") {
+        themeToggle.textContent = "🌙";
+        themeToggle.setAttribute("aria-label", "Switch to light mode");
+    } else {
+        themeToggle.textContent = "☀️";
+        themeToggle.setAttribute("aria-label", "Switch to dark mode");
+    }
+}
+
+
+const savedTheme = localStorage.getItem("habitlyTheme");
+
+const initialTheme = savedTheme ||
+    (window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light");
+
+applyTheme(initialTheme);
+
+
+themeToggle.addEventListener("click", function() {
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+    applyTheme(newTheme);
+    localStorage.setItem("habitlyTheme", newTheme);
 });
