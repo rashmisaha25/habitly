@@ -27,8 +27,7 @@ Habitly is a simple and responsive daily habit tracker that helps users build co
 - Google Fonts
 
 ## Live Demo
-
-[View Habitly Live](ADD_YOUR_GITHUB_PAGES_LINK_HERE)
+[View Habitly Live](https://rashmisaha25.github.io/habitly/)
 
 ## Screenshot
 ![Habitly Dashboard](habitlypage.png)
